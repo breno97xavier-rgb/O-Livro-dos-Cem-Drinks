@@ -14,51 +14,11 @@ interface PageSample {
 }
 
 const samples: PageSample[] = [
-  {
-    id: "sumario",
-    title: "Sumário de Luxo",
-    subtitle: "Estrutura Geral",
-    imageUrl: "https://i.ibb.co/bjxtgY2r/amostra-sumario.png",
-    description: "Uma visão panorâmica da distribuição dos capítulos do livro. Organize sua busca e escolha os coquetéis por categorias estruturadas de destilados de forma extremamente limpa e com tipografia editorial marcante.",
-    badge: "Organização",
-    pageNumber: "06-07"
-  },
-  {
-    id: "abertura",
-    title: "Abertura de Capítulo",
-    subtitle: "Capítulo I — Gin",
-    imageUrl: "https://i.ibb.co/xq4MG7XT/amostra-abertura-gin.png",
-    description: "Cada capítulo se inicia com um mergulho literário no destilado da vez. Leia sobre as origens do Gin, as nuances botânicas dominantes e desfrute de crônicas raras que definem a essência de cada ingrediente.",
-    badge: "História & Cultura",
-    pageNumber: "40-41"
-  },
-  {
-    id: "receita",
-    title: "Ficha de Receita",
-    subtitle: "Negroni Clássico",
-    imageUrl: "https://i.ibb.co/5X56JhnG/amostra-receita-negroni.png",
-    description: "Proporções testadas à exaustão e expressas com total nitidez gráfica. Instruções passo a passo, copos recomendados, rituais de guarnição e a diluição perfeita para elevar sua técnica de balcão.",
-    badge: "Ficha Prática",
-    pageNumber: "42-43"
-  },
-  {
-    id: "dossie",
-    title: "Dossiê do Coquetel",
-    subtitle: "O Negroni por Inteiro",
-    imageUrl: "https://i.ibb.co/Hpn8D6Vv/amostra-dossie-negroni.png",
-    description: "Por que o Negroni é o drink mais equilibrado do mundo? Conheça os ensaios históricos e as lendas urbanas por trás da aristocracia italiana que inspiraram esta e mais de 100 receitas inclusas.",
-    badge: "Análise Lírica",
-    pageNumber: "44-45"
-  },
-  {
-    id: "aperol",
-    title: "Clássico Continental",
-    subtitle: "Aperol Spritz",
-    imageUrl: "https://i.ibb.co/GQ1Jdbh1/amostra-receita-aperol-spritz.png",
-    description: "O frescor absoluto traduzido em páginas duplas limpas e imersivas. Dicas de ouro de Augusto Valverde para preservar o gás das borbulhas e harmonizar as densidades dos licores naturalmente.",
-    badge: "Visual Premium",
-    pageNumber: "74-75"
-  },
+  { id: "sumario", title: "Sumário", subtitle: "Visão geral da obra", imageUrl: "/assets/amostra_sumario.png", description: "Conheça os oito capítulos, organizados por famílias de destilados, e os conteúdos de consulta que completam o livro.", badge: "Organização", pageNumber: "4" },
+  { id: "abertura-gin", title: "Abertura do capítulo Gin", subtitle: "Identidade visual dos capítulos", imageUrl: "/assets/amostra_abertura_gin.png", description: "Cada capítulo começa com uma abertura própria e apresenta os coquetéis que serão explorados ao longo da seção.", badge: "Capítulo", pageNumber: "9" },
+  { id: "receita-negroni", title: "Negroni", subtitle: "Receita ilustrada", imageUrl: "/assets/amostra_receita_negroni.png", description: "Uma ficha completa com ilustração do drink, ingredientes, medidas, modo de preparo e nota do bartender.", badge: "Receita", pageNumber: "10" },
+  { id: "dossie-negroni", title: "Dossiê do Negroni", subtitle: "História e referências", imageUrl: "/assets/amostra_dossie_negroni.png", description: "Além da receita, o livro aprofunda a história, o perfil sensorial, as curiosidades, as variações e as harmonizações.", badge: "Dossiê", pageNumber: "11" },
+  { id: "aperol-spritz", title: "Aperol Spritz", subtitle: "Outra receita ilustrada", imageUrl: "/assets/amostra_receita_aperol_spritz.png", description: "Veja outra ficha real do livro, com a apresentação visual do coquetel, proporções e instruções de preparo.", badge: "Receita", pageNumber: "191" }
 ];
 
 interface BookPreviewProps {
@@ -68,6 +28,7 @@ interface BookPreviewProps {
 export default function BookPreview({ onAdquirir }: BookPreviewProps) {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
+  const [isZoomed, setIsZoomed] = useState<boolean>(false);
   const [checkoutUrl, setCheckoutUrl] = useState("https://pay.wiapy.com/5nFt5iAoDz");
 
   useEffect(() => {
@@ -82,10 +43,12 @@ export default function BookPreview({ onAdquirir }: BookPreviewProps) {
   const activeSample = samples[currentIndex];
 
   const handleNext = () => {
+    setIsZoomed(false);
     setCurrentIndex((prev) => (prev + 1) % samples.length);
   };
 
   const handlePrev = () => {
+    setIsZoomed(false);
     setCurrentIndex((prev) => (prev - 1 + samples.length) % samples.length);
   };
 
@@ -103,7 +66,7 @@ export default function BookPreview({ onAdquirir }: BookPreviewProps) {
             Exclusividade Gráfica
           </span>
           <h2 className="text-3.5xl md:text-5xl font-serif-display text-marfim-light">
-            Vejas as Páginas por Dentro
+            Veja as Páginas por Dentro
           </h2>
           <div className="flex justify-center mt-4">
             <Ornamento width="w-32" />
@@ -245,12 +208,7 @@ export default function BookPreview({ onAdquirir }: BookPreviewProps) {
                     className="relative w-full h-full flex items-center justify-center"
                   >
                     {/* Page mockups drop shadow frame styling */}
-                    <img
-                      src={activeSample.imageUrl}
-                      alt={`Visualização da página ${activeSample.title} do Livro dos Cem Drinks`}
-                      referrerPolicy="no-referrer"
-                      className="max-w-full max-h-full object-contain rounded shadow-[0_15px_35px_rgba(0,0,0,0.95)] border border-white/5 transition-transform duration-700 hover:scale-[1.025]"
-                    />
+                    <img src={activeSample.imageUrl} alt={`Página ${activeSample.pageNumber}: ${activeSample.title}`} loading="lazy" className="w-full h-full object-contain rounded border border-gold/10" />
 
                     {/* Hover glass action button overlay */}
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded">
@@ -297,7 +255,7 @@ export default function BookPreview({ onAdquirir }: BookPreviewProps) {
               </div>
 
               <button
-                onClick={() => setIsLightboxOpen(false)}
+                onClick={() => { setIsLightboxOpen(false); setIsZoomed(false); }}
                 className="p-2 border border-gold/20 hover:border-gold/60 text-gold-light hover:text-gold rounded transition-colors duration-200 uppercase font-sans-alt text-xs tracking-wider cursor-pointer"
               >
                 ✕ Fechar
@@ -305,7 +263,7 @@ export default function BookPreview({ onAdquirir }: BookPreviewProps) {
             </div>
 
             {/* Central focused image container */}
-            <div className="flex-1 w-full flex items-center justify-center p-3 relative max-h-[75vh]">
+            <div className={`flex-1 w-full flex items-center justify-center p-3 relative max-h-[75vh] ${isZoomed ? "overflow-auto" : "overflow-hidden"}`}>
               
               {/* Screen left arrow control */}
               <button
@@ -317,6 +275,8 @@ export default function BookPreview({ onAdquirir }: BookPreviewProps) {
               </button>
 
               <motion.img
+                onClick={() => setIsZoomed((prev) => !prev)}
+                title={isZoomed ? "Clique para reduzir" : "Clique para ampliar e arraste a rolagem"}
                 key={activeSample.id}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -325,7 +285,7 @@ export default function BookPreview({ onAdquirir }: BookPreviewProps) {
                 src={activeSample.imageUrl}
                 alt={activeSample.title}
                 referrerPolicy="no-referrer"
-                className="max-w-full max-h-[70vh] object-contain rounded-lg shadow-[0_0_50px_rgba(184,146,74,0.15)] border border-gold/20"
+                className={`rounded-lg shadow-[0_0_50px_rgba(184,146,74,0.15)] border border-gold/20 ${isZoomed ? "max-w-none max-h-none w-auto h-auto min-w-[900px] cursor-zoom-out" : "max-w-full max-h-[70vh] object-contain cursor-zoom-in"}`}
               />
 
               {/* Screen right arrow control */}
@@ -341,7 +301,7 @@ export default function BookPreview({ onAdquirir }: BookPreviewProps) {
             {/* Footer details inside lightbox */}
             <div className="w-full max-w-2xl bg-[#141414]/90 border border-gold/15 rounded-lg p-4 text-center mt-3 mb-2 flex flex-col sm:flex-row items-center justify-between gap-4">
               <p className="text-xs text-marfim/70 font-serif-body text-left max-w-md">
-                Esta amostra ilustra o requinte editorial planejado em formato PDF de página dupla. Ideal para telas horizontais, tablets ou impressão de luxo.
+                Imagem real de uma página do livro. Clique na imagem para ampliar; clique novamente para reduzir.
               </p>
               <a
                 href={checkoutUrl}
