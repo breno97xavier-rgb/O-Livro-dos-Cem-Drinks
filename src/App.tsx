@@ -27,7 +27,7 @@ import HostCalculator from "./components/HostCalculator";
 import BookPreview from "./components/BookPreview";
 import AcquaintanceTestimonials from "./components/AcquaintanceTestimonials";
 // Author and book assets
-const authorPhotoUrl = "/assets/augusto-original.jpg";
+const authorPhotoUrl = "/assets/augusto-original.png";
 const bookMockupUrl = "/assets/mockup-fornecido.png";
 
 export default function App() {
