@@ -17,7 +17,7 @@
 .collection .intro,.collection .gallery,.collection .plans,.collection .volumes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,68px);align-items:center}
 .collection .shelf{position:relative;width:100%;aspect-ratio:1.5;filter:drop-shadow(0 18px 16px #0009)}
 .collection .shelf img{position:absolute;height:100%;left:50%;translate:-50%;z-index:3}
-.collection .shelf img:not(:first-child),.collection .giftbook img,.collection .volumes article:not(:first-child) img{border-radius:2px 5px 5px 2px;box-shadow:inset 2px 0 #fff5,3px 1px #857a60,0 14px 24px #0008}
+.collection .giftbook img,.collection .volumes img{filter:drop-shadow(0 14px 12px #0008)}
 .collection .shelf img:nth-child(2){height:83%;left:24%;top:10%;rotate:-9deg;z-index:2}
 .collection .shelf img:nth-child(3){height:83%;left:76%;top:10%;rotate:9deg;z-index:2}
 .collection .group4 img:first-child{left:40%}
