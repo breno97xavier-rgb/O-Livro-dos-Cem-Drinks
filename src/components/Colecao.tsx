@@ -14,9 +14,16 @@ const samples = [
   ["zero", [10,"Colada de abacaxi"], [16,"Tônica botânica"], [25,"Manga com pimenta"]]
 ] as const;
 
+function Book({cover}:{cover:string}) {
+  return <span className="volume" aria-hidden="true">
+    <img src={books[0].cover} alt="" />
+    {cover!==books[0].cover && <span className="face"><img src={cover} alt="" loading="lazy" /></span>}
+  </span>
+}
+
 function Shelf({count}:{count:number}) {
   return <div className={"shelf group"+count} aria-hidden="true">{books.slice(0,count).map(b=>
-    <img key={b.cover} src={b.cover} loading="lazy" alt=""/>)}</div>
+    <Book key={b.cover} cover={b.cover}/>)}</div>
 }
 
 function Gallery({bonus=false}) {
@@ -36,7 +43,7 @@ function Gallery({bonus=false}) {
     <div>
       {!bonus && <div className="booktabs">{[0,1].map(i=><button key={i} aria-pressed={book===i} onClick={()=>{setIndex(0);setBook(i)}}>{books[i+1].title}</button>)}</div>}
       {bonus && <><p className="eyebrow"><Gift size={18}/> Bônus exclusivo do combo</p><h2>Todos à mesa para o brinde.</h2>
-        <div className="giftbook"><img loading="lazy" src={books[3].cover} alt=""/><div><h3>{books[3].title}</h3><p>{books[3].text}</p></div></div></>}
+        <div className="giftbook"><Book cover={books[3].cover}/><div><h3>{books[3].title}</h3><p>{books[3].text}</p></div></div></>}
       <div className="pagelist">{pages.map(([n,title],i)=><button key={n} aria-pressed={i===index} onClick={()=>setIndex(i)}><small>Pág. {n}</small>{title}</button>)}</div>
       {controls}
       {bonus && <a className="buy" href="#oferta">Quero garantir meu bônus</a>}
@@ -56,7 +63,7 @@ export function Colecao(){
       <h2>Depois do primeiro drink, <em>o que servir?</em></h2>
       <p>Um Negroni para abrir a noite. Um petisco para acompanhar. E se alguém pedir um orçamento para a próxima festa? Os três livros da coleção acompanham você da primeira receita ao cálculo do preço por copo.</p>
       <a href="#oferta" className="buy">Quero a coleção completa</a></div><Shelf count={3}/></div>
-      <div className="volumes">{books.slice(0,3).map((b,i)=><article key={b.title}><img loading="lazy" src={b.cover} alt=""/><p className="eyebrow">0{i+1} · {b.topic}</p><h3>{b.title}</h3><p>{b.text}</p></article>)}</div>
+      <div className="volumes">{books.slice(0,3).map((b,i)=><article key={b.title}><Book cover={b.cover}/><p className="eyebrow">0{i+1} · {b.topic}</p><h3>{b.title}</h3><p>{b.text}</p></article>)}</div>
     </div></section>
     <section><div className="wrap"><div className="center"><p className="eyebrow">Amostras da coleção</p><h2>Conheça os livros por dentro</h2></div><Gallery/></div></section>
     <section className="olive"><div className="wrap"><Gallery bonus/></div></section>

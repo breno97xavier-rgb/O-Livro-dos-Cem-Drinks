@@ -16,17 +16,22 @@
 #oferta{scroll-margin-top:55px}
 .collection .intro,.collection .gallery,.collection .plans,.collection .volumes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,68px);align-items:center}
 .collection .shelf{position:relative;width:100%;aspect-ratio:1.5;filter:drop-shadow(0 18px 16px #0009)}
-.collection .shelf img{position:absolute;height:100%;left:50%;translate:-50%;z-index:3}
-.collection .giftbook img,.collection .volumes img{filter:drop-shadow(0 14px 12px #0008)}
-.collection .shelf img:nth-child(2){height:83%;left:24%;top:10%;rotate:-9deg;z-index:2}
-.collection .shelf img:nth-child(3){height:83%;left:76%;top:10%;rotate:9deg;z-index:2}
-.collection .group4 img:first-child{left:40%}
-.collection .group4 img:nth-child(2){left:16%}
-.collection .group4 img:nth-child(3){left:64%;rotate:4deg}
-.collection .group4 img:last-child{height:73%;left:85%;top:18%;rotate:10deg;z-index:1}
+/* Each edition shares the original binding. Project the flat artwork onto its front board. */
+.collection .volume{display:block;position:relative;aspect-ratio:3/4;flex:none;container-type:inline-size}
+.collection .volume>img{width:100%;height:100%}
+.collection .face{position:absolute;inset:0;background:#0b0705;clip-path:polygon(14.8% 11.65%,81.2% 9.85%,78.25% 93.1%,15.6% 87.55%)}
+.collection .face img{position:absolute;left:14%;top:11.35%;width:67%;height:76.7%;transform-origin:top left;transform:perspective(241cqw) rotateY(-23deg) skewY(-2deg) skewX(-1deg)}
+.collection .shelf .volume{position:absolute;height:100%;left:50%;translate:-50%;z-index:3}
+.collection .giftbook .volume,.collection .volumes .volume{filter:drop-shadow(0 14px 12px #0008)}
+.collection .shelf .volume:nth-child(2){height:83%;left:24%;top:10%;rotate:-9deg;z-index:2}
+.collection .shelf .volume:nth-child(3){height:83%;left:76%;top:10%;rotate:9deg;z-index:2}
+.collection .group4 .volume:first-child{left:40%}
+.collection .group4 .volume:nth-child(2){left:16%}
+.collection .group4 .volume:nth-child(3){left:64%;rotate:4deg}
+.collection .group4 .volume:last-child{height:73%;left:85%;top:18%;rotate:10deg;z-index:1}
 .collection .volumes{grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;margin-top:68px}
 .collection article{padding:clamp(20px,2.6vw,38px);background:#10100f;border:1px solid #b8924a40;border-radius:9px}
-.collection .volumes img{height:205px;margin:0 auto 32px}
+.collection .volumes .volume{height:205px;margin:0 auto 32px}
 .collection .volumes p:not(.eyebrow),.collection li{font-size:14px}
 .collection .gallery{max-width:980px;margin:auto}
 .collection button{cursor:pointer}
@@ -43,7 +48,7 @@
 .collection .sheet img{width:100%;aspect-ratio:1/1.414;object-fit:contain;box-shadow:0 18px 48px #0009}
 .collection .sheet span{display:flex;justify-content:center;gap:10px;margin-top:20px}
 .collection .giftbook{margin-bottom:20px;font-size:14px}
-.collection .giftbook img{width:29%}
+.collection .giftbook .volume{width:29%}
 .collection dialog{margin:auto;background:#111;color:white;width:min(92vw,850px);max-height:92dvh;overscroll-behavior:contain}
 .collection dialog::backdrop{background:#000d}
 .collection dialog header{position:sticky;top:0;justify-content:space-between;background:#111;padding:8px 16px}
@@ -66,7 +71,7 @@ body:has(.collection dialog[open]){overflow:hidden}
 .collection .intro .shelf,.collection .featured{order:-1}
 .collection .intro .shelf{max-width:360px;margin:auto}
 .collection .volumes{margin-top:36px}
-.collection .volumes img{height:165px}
+.collection .volumes .volume{height:165px}
 .collection .buy{width:100%}
 .collection .sheet{width:min(82%,310px)}
 .collection .giftbook h3{font-size:23px}
