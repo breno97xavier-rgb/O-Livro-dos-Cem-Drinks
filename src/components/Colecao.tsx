@@ -1,0 +1,76 @@
+import { useState, useRef } from "react";
+import { Check, Gift, ZoomIn, X, ChevronLeft, ChevronRight } from "lucide-react";
+import "./colecao.css";
+
+const books = [
+  {title:"O Livro dos Cem Drinks", cover:"/assets/mockup-fornecido.png", topic:"Preparar", text:"Encontre a medida certa para cada ingrediente e siga as técnicas ilustradas de 101 clássicos."},
+  {title:"A Arte da Harmonização", cover:"/colecao/harmonia.webp", topic:"Combinar", text:"Vai receber amigos e ainda falta o petisco? Compare a intensidade dos sabores e escolha o que servir com cada taça."},
+  {title:"Drinks que Vendem", cover:"/colecao/vendas.webp", topic:"Vender", text:"Antes de aceitar uma encomenda, planeje as compras, calcule o custo por copo e veja quanto sobra depois das despesas."},
+  {title:"Zero — 50 Drinks sem Álcool", cover:"/colecao/zero.webp", topic:"Incluir", text:"Quem prefere uma bebida sem álcool também merece um brinde especial. Explore 50 receitas, da colada de abacaxi à tônica botânica."}
+];
+const samples = [
+  ["harmonia", [5, "O peso de cada sabor"], [10,"Amêndoas ao alecrim"], [16,"Guacamole com milho crocante"], [25,"Cogumelos na manteiga"]],
+  ["vendas", [4,"Sumário"], [7,"Faturar e lucrar"], [16,"Três planos de compra"], [29,"Cuba Libre · custo por copo"]],
+  ["zero", [10,"Colada de abacaxi"], [16,"Tônica botânica"], [25,"Manga com pimenta"]]
+] as const;
+
+function Shelf({count}:{count:number}) {
+  return <div className={"shelf group"+count} aria-hidden="true">{books.slice(0,count).map(b=>
+    <img key={b.cover} src={b.cover} loading="lazy" alt=""/>)}</div>
+}
+
+function Gallery({bonus=false}) {
+  const [book,setBook]=useState(bonus?2:0);
+  const [index,setIndex]=useState(0);
+  const dialog=useRef<HTMLDialogElement>(null);
+  const [key,...pages]=samples[book];
+  const [num,label]=pages[index];
+  const src="/colecao/"+key+num+".webp";
+  function step(dir:number){setIndex(i=>(i+dir+pages.length)%pages.length)}
+  const controls=<div className="pager">
+    <button aria-label="Página anterior" onClick={()=>step(-1)}><ChevronLeft/></button>
+    <span aria-live="polite">{index+1} / {pages.length}</span>
+    <button aria-label="Próxima página" onClick={()=>step(1)}><ChevronRight/></button>
+  </div>;
+  return <div className="gallery">
+    <div>
+      {!bonus && <div className="booktabs">{[0,1].map(i=><button key={i} aria-pressed={book===i} onClick={()=>{setIndex(0);setBook(i)}}>{books[i+1].title}</button>)}</div>}
+      {bonus && <><p className="eyebrow"><Gift size={18}/> Bônus exclusivo do combo</p><h2>Todos à mesa para o brinde.</h2>
+        <div className="giftbook"><img loading="lazy" src={books[3].cover} alt=""/><div><h3>{books[3].title}</h3><p>{books[3].text}</p></div></div></>}
+      <div className="pagelist">{pages.map(([n,title],i)=><button key={n} aria-pressed={i===index} onClick={()=>setIndex(i)}><small>Pág. {n}</small>{title}</button>)}</div>
+      {controls}
+      {bonus && <a className="buy" href="#oferta">Quero garantir meu bônus</a>}
+    </div>
+    <button className="sheet" onClick={()=>dialog.current?.showModal()}><img loading="lazy" src={src} alt={label}/><span><ZoomIn size={17}/> Ampliar página {num}</span></button>
+    <dialog ref={dialog} aria-label="Página ampliada" onKeyDown={e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)}}>
+      <header>{controls}<button aria-label="Fechar" onClick={()=>dialog.current?.close()}><X/></button></header>
+      <img key={src} loading="lazy" src={src} alt={label}/>
+    </dialog>
+  </div>
+}
+
+export function Colecao(){
+  return <div className="collection">
+    <section className="glow" id="colecao"><div className="wrap">
+      <div className="intro"><div><p className="eyebrow">Coleção completa de coquetelaria</p>
+      <h2>Depois do primeiro drink, <em>o que servir?</em></h2>
+      <p>Um Negroni para abrir a noite. Um petisco para acompanhar. E se alguém pedir um orçamento para a próxima festa? Os três livros da coleção acompanham você da primeira receita ao cálculo do preço por copo.</p>
+      <a href="#oferta" className="buy">Quero a coleção completa</a></div><Shelf count={3}/></div>
+      <div className="volumes">{books.slice(0,3).map((b,i)=><article key={b.title}><img loading="lazy" src={b.cover} alt=""/><p className="eyebrow">0{i+1} · {b.topic}</p><h3>{b.title}</h3><p>{b.text}</p></article>)}</div>
+    </div></section>
+    <section><div className="wrap"><div className="center"><p className="eyebrow">Amostras da coleção</p><h2>Conheça os livros por dentro</h2></div><Gallery/></div></section>
+    <section className="olive"><div className="wrap"><Gallery bonus/></div></section>
+  </div>
+}
+
+export function Ofertas(){
+  return <div className="collection"><div className="center"><p className="eyebrow">Escolha sua edição</p><h2>O livro ou a coleção completa?</h2>
+    <p>Por mais <strong>R$ 17,10</strong>, você leva três livros extras, incluindo o bônus sem álcool.</p></div>
+    <div className="plans">{[false,true].map(combo=><article key={String(combo)} className={combo?"featured":""}>
+      {combo && <div className="ribbon">Melhor custo-benefício · 51% de desconto</div>}
+      <Shelf count={combo?4:1}/><h3>{combo?"Coleção completa":"Livro individual"}</h3>
+      <ul>{["O Livro dos Cem Drinks · 101 receitas em 230 páginas","Guia de Uso · por onde começar e como consultar o material",...(combo?["A Arte da Harmonização","Drinks que Vendem","Brinde · Zero — 50 Drinks sem Álcool"]:[]),"Acesso vitalício · pagamento único","Garantia de 7 dias"].map(item=><li key={item}><Check size={16}/>{item}</li>)}</ul>
+      <div className="price"><s>De R$ {combo?"96,00 em compras separadas":"38,00"}</s><strong>R$ {combo?"47,00":"29,90"}</strong>Economize R$ {combo?"49,00":"8,10"}</div>
+      <a className="buy" id={combo?"btn-checkout-combo":"btn-checkout-offer"} href={"https://pay.wiapy.com/"+(combo?"JU03IUB_SxC":"5nFt5iAoDz")+window.location.search}>{combo?"Quero a coleção completa":"Quero o livro"}</a>
+    </article>)}</div></div>
+}

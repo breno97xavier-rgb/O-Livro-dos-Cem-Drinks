@@ -104,6 +104,10 @@ export const benefits: Benefit[] = [
 ];
 
 export const faqItems: FAQItem[] = [
+  {"id":"colecao-0","question":"Posso comprar só O Livro dos Cem Drinks?","answer":"Sim. A edição individual inclui o livro completo e o Guia de Uso por R$ 29,90."},
+  {"id":"colecao-1","question":"O que muda na coleção completa?","answer":"Por R$ 47,00, você recebe O Livro dos Cem Drinks, A Arte da Harmonização, Drinks que Vendem, o Guia de Uso e o bônus Zero — 50 Drinks sem Álcool."},
+  {"id":"colecao-2","question":"O bônus sem álcool tem custo adicional?","answer":"Não. Zero — 50 Drinks sem Álcool acompanha exclusivamente a coleção completa, sem cobrança extra."},
+  {"id":"colecao-3","question":"Por onde começo a leitura?","answer":"Abra o Guia de Uso que acompanha as duas ofertas. Ele ajuda você a se orientar e a consultar os materiais que recebeu."},
   {
     id: "faq-1",
     question: "Como vou receber o livro dos 100 Drinks?",
@@ -122,12 +126,12 @@ export const faqItems: FAQItem[] = [
   {
     id: "faq-4",
     question: "O pagamento é único ou assinatura?",
-    answer: "É um pagamento único de apenas R$ 47,00. Uma vez adquirido, o arquivo PDF é seu de forma vitalícia para guardar e consultar quantas vezes quiser, livre de mensalidades ou taxas de expiração.",
+    answer: "O pagamento é único. O livro individual custa R$ 29,90 e a coleção completa custa R$ 47,00. Ambos têm acesso vitalício, sem mensalidade.",
   },
   {
     id: "faq-5",
-    question: "E se eu não gostar, como funciona a garantia?",
-    answer: "Confiamos plenamente na qualidade estética e informativa da nossa obra. Se em até 7 dias você sentir que o livro não superou suas expectativas, basta nos enviar um e-mail. Nós devolveremos 100% do seu valor pago de forma integral e incondicional, sem letras miúdas ou complicações.",
+    question: "A garantia vale para as duas ofertas?",
+    answer: "Sim. Você tem 7 dias a partir da compra para solicitar o reembolso integral de qualquer uma das duas ofertas.",
   },
 ];
 

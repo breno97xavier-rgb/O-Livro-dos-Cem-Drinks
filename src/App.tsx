@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import { Colecao, Ofertas } from "./components/Colecao";
+import React, { useState } from "react";
 import { 
   BookOpen, 
   Sparkles, 
@@ -37,34 +38,6 @@ export default function App() {
   // Interactive chapter zoom state
   const [selectedChapterId, setSelectedChapterId] = useState<string | null>(null);
   
-  // Checkout simulator modal state
-  const [showCheckoutSimulator, setShowCheckoutSimulator] = useState<boolean>(false);
-  const [checkoutStatus, setCheckoutStatus] = useState<string>("init"); // init, success
-
-  // Dynamic checkout link with web search query redirection param passing
-  const [checkoutUrl, setCheckoutUrl] = useState("https://pay.wiapy.com/5nFt5iAoDz");
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const search = window.location.search;
-      if (search) {
-        setCheckoutUrl(`https://pay.wiapy.com/5nFt5iAoDz${search}`);
-      }
-    }
-  }, []);
-
-  const openCheckout = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
-    e.preventDefault();
-    window.location.assign(checkoutUrl);
-  };
-
-  const handleSimulatePayment = () => {
-    setCheckoutStatus("processing");
-    setTimeout(() => {
-      setCheckoutStatus("success");
-    }, 1500);
-  };
-
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-[#F2EBD9] font-serif-body relative selection:bg-gold selection:text-black overflow-x-hidden">
       
@@ -95,12 +68,11 @@ export default function App() {
 
           <div className="shrink-0">
             <a
-              href={checkoutUrl}
-              onClick={openCheckout}
+              href="#oferta"
               className="px-3.5 py-2 sm:px-5 sm:py-2.5 bg-gradient-to-r from-gold-dark to-gold text-black uppercase font-sans-alt text-[9px] sm:text-[10px] font-bold tracking-widest rounded transition-all duration-300 hover:shadow-[0_0_15px_rgba(184,146,74,0.3)] hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center"
               id="cta-mini-nav"
             >
-              <span className="hidden sm:inline">Black Friday — </span>R$ 29,90
+              Ver ofertas
             </a>
           </div>
         </div>
@@ -114,7 +86,7 @@ export default function App() {
           <div className="lg:col-span-7 flex flex-col justify-center text-center lg:text-left">
             <div className="inline-flex items-center justify-center lg:justify-start gap-2 mb-4">
               <span className="px-3 py-1 border border-gold/30 text-gold font-sans-alt text-[9px] tracking-[0.35em] uppercase rounded-full bg-gold/5 font-semibold">
-                Oferta de Black Friday
+                  Edição digital
               </span>
               <span className="h-1.5 w-1.5 rounded-full bg-vinho" />
               <span className="text-xs font-sans-alt text-marfim/60 uppercase tracking-widest font-mono">Volume I</span>
@@ -148,12 +120,11 @@ export default function App() {
             {/* Call to Actions */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-6">
               <a
-                href={checkoutUrl}
-                onClick={openCheckout}
+                href="#oferta"
                 className="w-full sm:w-auto px-8 py-4.5 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-black font-sans-alt text-xs font-bold uppercase tracking-widest rounded transition-all duration-300 hover:shadow-[0_0_25px_rgba(184,146,74,0.45)] hover:scale-[1.02] cursor-pointer flex items-center justify-center gap-2 text-center"
                 id="cta-hero-primary"
               >
-                Garantir Oferta Black Friday — R$ 29,90
+                Quero conhecer as ofertas
                 <ArrowRight className="w-4 h-4 text-black shrink-0" />
               </a>
               <a
@@ -370,7 +341,7 @@ export default function App() {
       </section>
 
       {/* SAMPLE PAGES INSIDE THE BOOK */}
-      <BookPreview onAdquirir={openCheckout} />
+      <BookPreview />
 
       {/* 5. BENEFÍCIOS SECTION (O que torna o livro especial - 6 cards) */}
       <section className="py-20 md:py-28 px-4 border-t border-gold/10 relative" id="beneficios">
@@ -486,101 +457,13 @@ export default function App() {
         </div>
       </section>
 
-      {/* 7. OFERTA SECTION (Mockups 3D + Preço + CTA + Garantia) */}
+      <Colecao />
       <section className="py-20 md:py-28 px-4 border-t border-gold/10 relative overflow-hidden" id="oferta">
         {/* Subtle red background touch */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-vinho/5 to-transparent pointer-events-none" />
 
         <div className="max-w-5xl mx-auto relative z-10">
-          
-          <div className="text-center mb-12">
-            <span className="text-xs font-sans-alt tracking-[0.4em] uppercase text-gold block mb-2 font-semibold">Oferta por Tempo Limitado</span>
-            <h2 className="text-3.5xl md:text-5xl font-serif-display text-marfim-light">Adquira o Seu Acervo Hoje</h2>
-            <div className="flex justify-center mt-3">
-              <Ornamento width="w-32" />
-            </div>
-            
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-[#141414] border border-gold/30 rounded-xl p-6 md:p-10 shadow-2xl relative">
-            <div className="absolute inset-1 border border-gold/10 pointer-events-none rounded-lg" />
-            
-            {/* Left side: Book Mockup */}
-            <div className="md:col-span-5 flex justify-center py-4">
-              <div className="relative group">
-                <img
-                  src={bookMockupUrl}
-                  alt="Mockup do Livro dos Cem Drinks Oferta"
-                  referrerPolicy="no-referrer"
-                  className="w-full max-w-[190px] md:max-w-[220px] drop-shadow-[0_12px_25px_rgba(0,0,0,0.6)] hover:scale-105 transition-all duration-500 relative z-10 h-auto object-contain"
-                  id="mockup-offer-img"
-                />
-                
-                {/* Vintage gold stamp */}
-                <div className="absolute -bottom-4 -left-4 z-20 w-16 h-16 rounded-full bg-gold text-black flex flex-col items-center justify-center border-2 border-black rotate-12 shadow-lg hover:rotate-3 transition-transform duration-300">
-                  <span className="text-[8px] font-sans-alt font-bold leading-none tracking-tighter uppercase">Compêndio</span>
-                  <span className="text-sm font-serif-display font-black leading-none">101</span>
-                  <span className="text-[7px] font-sans-alt font-bold uppercase">Drinks</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right side: Price details & checkout CTAs */}
-            <div className="md:col-span-7 flex flex-col justify-center text-center md:text-left">
-              <span className="text-gold uppercase tracking-[0.25em] font-sans-alt text-[10px] font-bold block mb-1">E-BOOK DIGITAL · ACESSO VITALÍCIO</span>
-              
-              <h3 className="text-2xl md:text-3xl font-serif-display text-marfim-light mb-4">
-                O Livro dos Cem Drinks (PDF)
-              </h3>
-
-              <div className="space-y-2 text-xs md:text-sm text-marfim/70 font-serif-body mb-6">
-                <div className="flex items-center gap-2 justify-center md:justify-start">
-                  <Check className="w-4 h-4 text-gold shrink-0" />
-                  <span>Ficha completa de 101 coquetéis com ilustrações exclusivas</span>
-                </div>
-                <div className="flex items-center gap-2 justify-center md:justify-start">
-                  <Check className="w-4 h-4 text-gold shrink-0" />
-                  <span>Glossário do Bartender com passo a passo de técnicas</span>
-                </div>
-                <div className="flex items-center gap-2 justify-center md:justify-start">
-                  <Check className="w-4 h-4 text-gold shrink-0" />
-                  <span>Guia de marcas brasileiras de excelente custo-benefício</span>
-                </div>
-              </div>
-
-              {/* Price bracket cards */}
-              <div className="flex items-baseline justify-center md:justify-start gap-4 mb-6">
-                
-                <div className="text-xs uppercase tracking-widest text-gold mb-2">Oferta especial de Black Friday</div><div className="text-marfim/50 line-through text-lg">De R$ 47,00</div><div className="text-4xl md:text-5xl font-sans-alt tabular-nums tracking-tight text-gold font-bold">R$ 29,90</div>
-                <div className="text-xs text-marfim/60 font-sans-alt uppercase tracking-widest pl-1">à vista</div>
-              </div>
-
-              <div className="text-xs text-marfim/80 mb-6 bg-black/40 p-3 rounded border-l-2 border-gold/40 inline-block max-w-sm mx-auto md:mx-0">
-                Ou em até <strong>5x no cartão</strong> de crédito com liberação imediata de download.
-              </div>
-
-              {/* Secure checkout button action */}
-              <a
-                href={checkoutUrl}
-                onClick={openCheckout}
-                className="w-full px-8 py-4.5 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-black font-sans-alt text-xs font-bold uppercase tracking-widest rounded transition-all duration-300 hover:shadow-[0_0_25px_rgba(184,146,74,0.5)] hover:scale-[1.01] text-center flex items-center justify-center gap-2"
-                id="btn-checkout-offer"
-              >
-                Garantir Meu Acesso Imediato
-                <Lock className="w-4 h-4 text-black shrink-0" />
-              </a>
-
-              {/* Trust seals spacing */}
-              <div className="mt-4 flex items-center justify-center md:justify-start gap-3 text-[10px] text-marfim/40 uppercase tracking-widest font-mono">
-                <span>⚡ Entrega Imediata</span>
-                <span>•</span>
-                <span>🔒 Pagamento Seguro</span>
-                <span>•</span>
-                <span>💎 Compra 100% Garantida</span>
-              </div>
-            </div>
-          </div>
-
+          <Ofertas />
           {/* 7 Days Guarantee Badge box */}
           <div className="mt-10 p-6 md:p-8 bg-black/40 border border-gold/15 rounded-lg flex flex-col md:flex-row items-center gap-6">
             <div className="w-16 h-16 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0">
@@ -589,7 +472,7 @@ export default function App() {
             <div className="text-center md:text-left">
               <h4 className="font-serif-display text-lg text-marfim-light font-bold">Garantia Blindada Incondicional</h4>
               <p className="text-xs text-marfim/70 font-serif-body leading-relaxed mt-1">
-                Adquira O Livro dos Cem Drinks sem medo. Se num período de até 7 dias da sua compra, você sentir que os ensaios históricos ou os métodos de diluição não elevaram seu conhecimento no bar doméstico, reembolsamos cada centavo pago de forma integral e amigável.
+                As duas ofertas têm garantia de 7 dias. Se mudar de ideia nesse período, você pode solicitar o reembolso integral.
               </p>
             </div>
           </div>
@@ -697,95 +580,6 @@ export default function App() {
         </div>
       </footer>
 
-      {/* CHECKOUT SIMULATOR OVERLAY MODAL */}
-      <AnimatePresence>
-        {showCheckoutSimulator && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4"
-            id="checkout-modal-overlay"
-          >
-            <motion.div 
-              initial={{ scale: 0.9, y: 15 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 15 }}
-              className="w-full max-w-md bg-[#141414] border-2 border-gold/40 p-6 md:p-8 rounded-xl shadow-2xl relative"
-            >
-              <div className="absolute inset-1 border border-gold/10 pointer-events-none rounded-lg" />
-              
-              <button 
-                onClick={() => setShowCheckoutSimulator(false)}
-                className="absolute top-4 right-4 text-marfim/50 hover:text-gold text-sm font-sans font-bold cursor-pointer transition-colors duration-200"
-              >
-                ✕ Fechar
-              </button>
-
-              {checkoutStatus === "init" && (
-                <div className="text-center py-4">
-                  <div className="w-12 h-12 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mx-auto text-gold mb-4">
-                    <Lock className="w-5 h-5 text-gold-light" />
-                  </div>
-                  <h4 className="text-xl font-serif-display text-marfim-light mb-2">Checkout Seguro Premium</h4>
-                  <p className="text-xs text-marfim/60 font-serif-body px-2 mb-6">
-                    Você está iniciando a compra do e-book <strong>"O Livro dos Cem Drinks"</strong> por apenas R$ 29,90 (Preço anterior R$ 47,00). Detalhes processados via canal criptografado.
-                  </p>
-
-                  <div className="bg-black/60 border border-gold/15 p-4 rounded text-left mb-6">
-                    <span className="text-[9px] text-gold uppercase tracking-wider block font-semibold mb-1">Produto Selecionado</span>
-                    <span className="text-sm text-marfim font-serif-display font-bold">O Livro dos Cem Drinks</span>
-                    <div className="flex justify-between items-center mt-3 pt-3 border-t border-gold/10 text-xs font-mono">
-                      <span className="text-marfim/50">Total Seguro:</span>
-                      <span className="text-gold-light font-bold">R$ 29,90 à vista</span>
-                    </div>
-                  </div>
-
-                  <a
-                    href={checkoutUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full block text-center px-6 py-3.5 bg-gradient-to-r from-gold-dark to-gold text-black uppercase font-sans-alt text-xs font-bold tracking-widest rounded transition-all duration-300 hover:scale-[1.01] hover:shadow-[0_0_15px_rgba(184,146,74,0.3)] cursor-pointer"
-                  >
-                    Pagamento Seguro
-                  </a>
-                </div>
-              )}
-
-              {checkoutStatus === "processing" && (
-                <div className="py-12 text-center">
-                  <div className="w-10 h-10 border-2 border-gold/20 border-t-gold rounded-full animate-spin mx-auto mb-4" />
-                  <p className="text-gold text-xs tracking-widest uppercase font-sans-alt">Criptografando Dados...</p>
-                  <p className="text-xs text-marfim/60 font-serif-body mt-1">Conectando ao gateway de pagamento (simulação Kiwi/Hotmart)</p>
-                </div>
-              )}
-
-              {checkoutStatus === "success" && (
-                <div className="text-center py-6">
-                  <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400 mb-4">
-                    <CheckCircle2 className="w-6 h-6" />
-                  </div>
-                  <h4 className="text-xl font-serif-display text-marfim-light mb-2">Compra Concluída!</h4>
-                  <p className="text-xs text-marfim/70 font-serif-body px-4 mb-6">
-                    Seu pagamento fictício de <strong>R$ 29,90</strong> foi processado com absoluto sucesso no simulador.
-                  </p>
-                  
-                  <div className="bg-emerald-500/5 border border-emerald-500/20 p-4 rounded text-xs text-emerald-300/80 mb-6 font-serif-body max-w-sm mx-auto leading-relaxed">
-                    <strong>Acesso Imediato:</strong> Nós enviamos o PDF completo com as 230 páginas de luxo de coquetelaria para o seu e-mail de teste.
-                  </div>
-
-                  <button
-                    onClick={() => setShowCheckoutSimulator(false)}
-                    className="w-full px-5 py-3 border border-gold/40 hover:border-gold text-gold font-sans-alt text-xs uppercase tracking-widest rounded transition-colors duration-300 cursor-pointer"
-                  >
-                    Retornar ao Livro dos Drinks
-                  </button>
-                </div>
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
     </div>
   );

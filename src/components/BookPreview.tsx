@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight, Eye, BookOpen, Layers, Maximize2, X, Sparkles } from "lucide-react";
 import Ornamento from "./Ornamento";
@@ -29,16 +29,6 @@ export default function BookPreview({ onAdquirir }: BookPreviewProps) {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
   const [isZoomed, setIsZoomed] = useState<boolean>(false);
-  const [checkoutUrl, setCheckoutUrl] = useState("https://pay.wiapy.com/5nFt5iAoDz");
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const search = window.location.search;
-      if (search) {
-        setCheckoutUrl(`https://pay.wiapy.com/5nFt5iAoDz${search}`);
-      }
-    }
-  }, []);
 
   const activeSample = samples[currentIndex];
 
@@ -164,11 +154,11 @@ export default function BookPreview({ onAdquirir }: BookPreviewProps) {
             {/* Quick action beneath */}
             <div className="mt-6 text-center lg:text-left flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
               <a
-                href={checkoutUrl}
+                href="#oferta"
                 onClick={onAdquirir}
                 className="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-gold-dark to-gold text-black font-sans-alt text-[10px] font-bold uppercase tracking-widest rounded transition-all duration-300 hover:shadow-[0_0_15px_rgba(184,146,74,0.3)] hover:scale-[1.01] inline-flex items-center justify-center gap-1.5"
               >
-                Garantir O Livro Clássico
+                Quero meu exemplar
                 <Sparkles className="w-3.5 h-3.5 text-black shrink-0" />
               </a>
               <button
@@ -304,14 +294,14 @@ export default function BookPreview({ onAdquirir }: BookPreviewProps) {
                 Imagem real de uma página do livro. Clique na imagem para ampliar; clique novamente para reduzir.
               </p>
               <a
-                href={checkoutUrl}
+                href="#oferta"
                 onClick={(e) => {
                   setIsLightboxOpen(false);
                   if (onAdquirir) onAdquirir(e);
                 }}
                 className="px-5 py-2.5 bg-gradient-to-r from-gold-dark to-gold text-black font-sans-alt text-[9px] md:text-[10px] tracking-widest font-bold uppercase rounded hover:shadow-[0_0_15px_rgba(184,146,74,0.4)] transition-all shrink-0 cursor-pointer"
               >
-                Garantir Acesso Imediato
+                Ver ofertas
               </a>
             </div>
           </motion.div>
