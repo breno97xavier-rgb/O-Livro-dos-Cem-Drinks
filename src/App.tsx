@@ -1,5 +1,5 @@
 import { Colecao, Ofertas } from "./components/Colecao";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { 
   BookOpen, 
   Sparkles, 
@@ -8,7 +8,6 @@ import {
   ChevronDown, 
   Clock, 
   HelpCircle, 
-  ArrowRight, 
   Bookmark, 
   Award, 
   CheckCircle2, 
@@ -32,6 +31,24 @@ const authorPhotoUrl = "/assets/augusto-original.png";
 const bookMockupUrl = "/assets/mockup-fornecido.png";
 
 export default function App() {
+  const [showOffers, setShowOffers] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      setShowOffers(distance > 0 && window.scrollY >= distance / 2);
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   // Frequently Asked Questions state
   const [activeFaq, setActiveFaq] = useState<string | null>(null);
   
@@ -39,7 +56,7 @@ export default function App() {
   const [selectedChapterId, setSelectedChapterId] = useState<string | null>(null);
   
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#F2EBD9] font-serif-body relative selection:bg-gold selection:text-black overflow-x-hidden">
+    <div data-show-offers={showOffers} className="min-h-screen bg-[#0A0A0A] text-[#F2EBD9] font-serif-body relative selection:bg-gold selection:text-black overflow-x-hidden">
       
       {/* Decorative Warm Ambient Glows */}
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-vinho/10 rounded-full blur-[150px] pointer-events-none" />
@@ -115,25 +132,6 @@ export default function App() {
                 <span className="block text-xl md:text-2xl font-serif-display text-gold font-semibold">230</span>
                 <span className="text-[10px] font-sans-alt text-marfim/60 uppercase tracking-widest font-medium">Páginas de Luxo</span>
               </div>
-            </div>
-
-            {/* Call to Actions */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-6">
-              <a
-                href="#oferta"
-                className="w-full sm:w-auto px-8 py-4.5 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-black font-sans-alt text-xs font-bold uppercase tracking-widest rounded transition-all duration-300 hover:shadow-[0_0_25px_rgba(184,146,74,0.45)] hover:scale-[1.02] cursor-pointer flex items-center justify-center gap-2 text-center"
-                id="cta-hero-primary"
-              >
-                Quero conhecer as ofertas
-                <ArrowRight className="w-4 h-4 text-black shrink-0" />
-              </a>
-              <a
-                href="#capitulos"
-                className="w-full sm:w-auto px-8 py-4.5 border border-gold/30 hover:border-gold/60 text-marfim font-sans-alt text-xs font-semibold uppercase tracking-widest rounded transition-all duration-300 hover:bg-gold/5 flex items-center justify-center gap-1.5"
-                id="cta-hero-secondary"
-              >
-                Explorar Capítulos
-              </a>
             </div>
 
             {/* Guarantee Tag */}

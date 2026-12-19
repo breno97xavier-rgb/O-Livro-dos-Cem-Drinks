@@ -41,3 +41,9 @@ body {
   background: #D4B576;
 }
 
+
+/* Keep the layout stable as the visitor crosses the halfway point. */
+[data-show-offers="false"] a[href="#oferta"] {
+  visibility: hidden;
+  transition: none;
+}
