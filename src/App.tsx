@@ -463,20 +463,15 @@ export default function App() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-vinho/5 to-transparent pointer-events-none" />
 
         <div className="max-w-5xl mx-auto relative z-10">
+          <section className="refund" aria-labelledby="refund-title">
+            <div className="refund-seal"><ShieldCheck size={38} strokeWidth={1.4}/><strong>7</strong> DIAS</div>
+            <div>
+              <p className="font-sans-alt uppercase tracking-[.24em] text-[11px] text-gold-light">Compra segura · Garantia nas duas ofertas</p>
+              <h2 id="refund-title" className="font-serif-display text-4xl md:text-5xl my-3">7 dias para decidir com tranquilidade</h2>
+              <p className="text-marfim/85 text-base leading-relaxed">Após a compra, você tem 7 dias para explorar o material. Se não ficar satisfeito, pode solicitar o reembolso integral, tanto do livro individual quanto da coleção completa.</p>
+            </div>
+          </section>
           <Ofertas />
-          {/* 7 Days Guarantee Badge box */}
-          <div className="mt-10 p-6 md:p-8 bg-black/40 border border-gold/15 rounded-lg flex flex-col md:flex-row items-center gap-6">
-            <div className="w-16 h-16 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-8 h-8 text-gold" />
-            </div>
-            <div className="text-center md:text-left">
-              <h4 className="font-serif-display text-lg text-marfim-light font-bold">Garantia Blindada Incondicional</h4>
-              <p className="text-xs text-marfim/70 font-serif-body leading-relaxed mt-1">
-                As duas ofertas têm garantia de 7 dias. Se mudar de ideia nesse período, você pode solicitar o reembolso integral.
-              </p>
-            </div>
-          </div>
-
         </div>
       </section>
 
