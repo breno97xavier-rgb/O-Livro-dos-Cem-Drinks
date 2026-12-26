@@ -13,7 +13,7 @@
 .collection .center .eyebrow{justify-content:center}
 .collection .buy{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:12px 22px;margin-top:26px;border-radius:4px;background:linear-gradient(105deg,#b8924a,#e4c88a);color:#100f0a}
 .collection .buy:hover{filter:brightness(1.13)}
-#oferta{scroll-margin-top:55px}
+#oferta{scroll-margin-top:116px}
 .collection .intro,.collection .gallery,.collection .plans,.collection .volumes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,68px);align-items:center}
 .collection .shelf{position:relative;width:100%;aspect-ratio:1.5;filter:drop-shadow(0 18px 16px #0009)}
 /* Each edition shares the original binding. Project the flat artwork onto its front board. */

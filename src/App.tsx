@@ -1,5 +1,4 @@
 import { Colecao, Ofertas } from "./components/Colecao";
-import Buyers from "./components/Buyers";
 import React, { useState } from "react";
 import { 
   BookOpen, 
@@ -28,6 +27,7 @@ import InteractiveQuiz from "./components/InteractiveQuiz";
 import HostCalculator from "./components/HostCalculator";
 import BookPreview from "./components/BookPreview";
 import AcquaintanceTestimonials from "./components/AcquaintanceTestimonials";
+import OfferCountdownBar from "./components/OfferCountdownBar";
 // Author and book assets
 const authorPhotoUrl = "/assets/augusto-original.png";
 const bookMockupUrl = "/assets/mockup-fornecido.png";
@@ -47,8 +47,11 @@ export default function App() {
       <div className="absolute top-[20%] right-10 w-[400px] h-[400px] bg-gold/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-[30%] left-5 w-[600px] h-[600px] bg-vinho/5 rounded-full blur-[180px] pointer-events-none" />
       
+      {/* FIXED OFFER COUNTDOWN BAR (Until 23:59) */}
+      <OfferCountdownBar />
+
       {/* HEADER / FLYING NAVIGATION BAR (Sleek minimalist bar) */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0A0A0A]/95 backdrop-blur-md border-b border-gold/15 px-3 py-3.5 sm:px-4 sm:py-4" id="premium-header">
+      <header className="fixed top-10 left-0 right-0 z-50 bg-[#0A0A0A]/95 backdrop-blur-md border-b border-gold/15 px-3 py-3.5 sm:px-4 sm:py-4" id="premium-header">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-1.5 sm:gap-2.5">
             <span className="text-lg sm:text-xl font-serif-display text-gold tracking-widest font-semibold shrink-0">AV</span>
@@ -80,7 +83,7 @@ export default function App() {
       </header>
 
       {/* 4. APRESENTAÇÃO DE LUXO (O Livro dos Cem Drinks e Oferta Principal) */}
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 px-4 border-b border-gold/10 bg-[#0A0A0A]" id="hero-section">
+      <section className="relative pt-44 pb-20 md:pt-52 md:pb-28 px-4 border-b border-gold/10 bg-[#0A0A0A]" id="hero-section">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Text Column */}
@@ -575,7 +578,6 @@ export default function App() {
 
         </div>
       </footer>
-      <Buyers />
 
 
     </div>
