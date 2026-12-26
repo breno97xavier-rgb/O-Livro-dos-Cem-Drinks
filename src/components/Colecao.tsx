@@ -70,7 +70,102 @@ export function Colecao(){
   </div>
 }
 
+function burst(layer: HTMLElement, y: number) {
+  const colors = ["#ffd166","#f4bc52","#fff0ba","#ff7668","#5bd6bd","#c397ff"];
+  const count = window.innerWidth < 640 ? 38 : 64;
+  
+  for (let i = 0; i < count; i++) {
+    const side = i % 2 ? 1 : -1;
+    const paper = document.createElement("i");
+    const distance = side * (14 + Math.random() * 54);
+    const lift = Math.min(y - 70, innerHeight * (.14 + Math.random() * .30));
+    paper.style.cssText = `position:absolute;top:${y}px;left:${side === 1 ? 0 : 100}%;width:7px;height:12px;border-radius:1px;background:${colors[Math.floor(Math.random()*colors.length)]}`;
+    layer.append(paper);
+    const frames = Array.from({length: 25}, (_, j) => {
+      const t = j / 24;
+      const x = distance * (1 - (1-t)**3) + 1.5 * Math.sin(14*t+i);
+      const dy = lift * (5.5*t*t - 4.6*t) + 190*t*t;
+      return {
+        transform: `translate(${x}vw,${dy}px) rotate(${i*47+side*t*650}deg) rotateX(${i*31+1080*t}deg)`,
+        opacity: Math.min(1,(1-t)*4)
+      };
+    });
+    paper.animate(frames,{duration:1400+Math.random()*650,delay:Math.random()*130,fill:"both"})
+      .onfinish = () => { paper.remove(); if (!layer.childElementCount) layer.remove(); };
+  }
+}
+
+const deadlineKey = "drinks:combo-3990:v1";
+const promoUrl = "https://pay.wiapy.com/6b2fd959c6d384fb90415e4b";
+const basicUrl = "https://pay.wiapy.com/5nFt5iAoDz";
+
+function useComboOffer() {
+  const modal = useRef<HTMLDialogElement>(null);
+  const deadline = useRef(0);
+  const [seconds, setSeconds] = useState(300);
+  const [fromBasic, setFromBasic] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  function show(basic: boolean) {
+    const dialog = modal.current;
+    if (!dialog || document.querySelector("dialog[open]") || document.hidden) return false;
+    if (!deadline.current) {
+      try { deadline.current = Number(sessionStorage.getItem(deadlineKey)) || 0; } catch {}
+    }
+    if (deadline.current && Date.now() >= deadline.current) return false;
+    if (!dialog.showModal) return false;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    if (!deadline.current) {
+      deadline.current = Date.now() + 300000;
+      try { sessionStorage.setItem(deadlineKey, String(deadline.current)); } catch {}
+    }
+    setSeconds(Math.ceil((deadline.current - Date.now()) / 1000));
+    setFromBasic(basic);
+    setOpen(true);
+    return true;
+  }
+
+  useEffect(() => {
+    function leave(e: MouseEvent) {
+      if (e.relatedTarget || e.clientY > 0 || e.buttons || !matchMedia("(any-hover: hover)").matches) return;
+      if (show(false)) document.removeEventListener("mouseleave", leave);
+    }
+    document.addEventListener("mouseleave", leave);
+    return () => document.removeEventListener("mouseleave", leave);
+  }, []);
+
+  useEffect(() => {
+    const dialog = modal.current;
+    if (!open || !dialog) return;
+    const layer = document.createElement("div");
+    if (Element.prototype.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      layer.className = "promo-burst";
+      layer.setAttribute("aria-hidden","true");
+      dialog.append(layer);
+      burst(layer, innerHeight * .68);
+    }
+    function update() {
+      const left = deadline.current - Date.now();
+      setSeconds(Math.max(0, Math.ceil(left / 1000)));
+      if (left <= 0) dialog?.close();
+    }
+    const timer = window.setInterval(update, 250);
+    document.addEventListener("visibilitychange", update);
+    window.addEventListener("pageshow", update);
+    return () => {
+      layer.remove();
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+      window.removeEventListener("pageshow", update);
+    };
+  }, [open]);
+
+  return { modal, deadline, seconds, fromBasic, show, setOpen };
+}
+
 export function Ofertas(){
+  const promo = useComboOffer();
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const heading = title.current;
@@ -84,28 +179,7 @@ export function Ofertas(){
       if (!entry.isIntersecting || entry.intersectionRatio < 0.5 || reduced.matches) return;
       observer.disconnect();
       document.body.append(layer);
-      const colors = ["#ffd166","#f4bc52","#fff0ba","#ff7668","#5bd6bd","#c397ff"];
-      const count = window.innerWidth < 640 ? 38 : 64;
-      const y = Math.min(innerHeight * .96, entry.boundingClientRect.top + 185);
-      for (let i = 0; i < count; i++) {
-        const side = i % 2 ? 1 : -1;
-        const paper = document.createElement("i");
-        const distance = side * (14 + Math.random() * 54);
-        const lift = Math.min(y - 70, innerHeight * (.14 + Math.random() * .30));
-        paper.style.cssText = `position:absolute;top:${y}px;left:${side === 1 ? 0 : 100}%;width:7px;height:12px;border-radius:1px;background:${colors[Math.floor(Math.random()*colors.length)]}`;
-        layer.append(paper);
-        const frames = Array.from({length: 25}, (_, j) => {
-          const t = j / 24;
-          const x = distance * (1 - (1-t)**3) + 1.5 * Math.sin(14*t+i);
-          const dy = lift * (5.5*t*t - 4.6*t) + 190*t*t;
-          return {
-            transform: `translate(${x}vw,${dy}px) rotate(${i*47+side*t*650}deg) rotateX(${i*31+1080*t}deg)`,
-            opacity: Math.min(1,(1-t)*4)
-          };
-        });
-        paper.animate(frames,{duration:1400+Math.random()*650,delay:Math.random()*130,fill:"both"})
-          .onfinish = () => { paper.remove(); if (!layer.childElementCount) layer.remove(); };
-      }
+      burst(layer, Math.min(innerHeight * .96, entry.boundingClientRect.top + 185));
     }, {threshold: 0.5});
     observer.observe(heading);
     return () => { observer.disconnect(); layer.remove(); };
@@ -117,6 +191,24 @@ export function Ofertas(){
       <Shelf count={combo?4:1}/><h3>{combo?"Coleção completa":"Livro individual"}</h3>
       <ul>{["O Livro dos Cem Drinks · 101 receitas em 230 páginas","Guia de Uso · por onde começar e como consultar o material",...(combo?["A Arte da Harmonização","Drinks que Vendem","Brinde · Zero — 50 Drinks sem Álcool"]:[]),"Acesso vitalício · pagamento único","Garantia de 7 dias"].map(item=><li key={item}><Check size={16}/>{item}</li>)}</ul>
       <div className="price"><s>De R$ {combo?"96,00 em compras separadas":"38,00"}</s><strong>R$ {combo?"47,00":"29,90"}</strong>Economize R$ {combo?"49,00":"8,10"}</div>
-      <a className="buy" id={combo?"btn-checkout-combo":"btn-checkout-offer"} href={"https://pay.wiapy.com/"+(combo?"JU03IUB_SxC":"5nFt5iAoDz")+window.location.search}>{combo?"Quero a coleção completa":"Quero o livro"}</a>
-    </article>)}</div></div>
+      <a className="buy" onClick={e=>{
+        if (!combo && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && promo.show(true)) e.preventDefault();
+      }} id={combo?"btn-checkout-combo":"btn-checkout-offer"} href={"https://pay.wiapy.com/"+(combo?"JU03IUB_SxC":"5nFt5iAoDz")+window.location.search}>{combo?"Quero a coleção completa":"Quero o livro"}</a>
+    </article>)}</div>
+    <dialog className="combo-promo" ref={promo.modal} aria-labelledby="promo-heading" onClose={()=>promo.setOpen(false)}>
+      <button className="promo-close" aria-label="Fechar oferta" onClick={()=>promo.modal.current?.close()}><X size={21}/></button>
+      <div className="promo-clock">Oferta exclusiva <span role="timer">{String(Math.floor(promo.seconds/60)).padStart(2,"0")}:{String(promo.seconds%60).padStart(2,"0")}</span></div>
+      <Shelf count={4}/>
+      <h2 id="promo-heading">Leve a coleção completa</h2>
+      <p>Por mais <strong>R$ 10,00</strong> em relação ao livro individual, leve também <em>A Arte da Harmonização</em>, <em>Drinks que Vendem</em> e o bônus <em>Zero — 50 Drinks sem Álcool</em>.</p>
+      <div className="promo-price"><s>R$ 47,00</s> <strong>R$ 39,90</strong></div>
+      <a id="btn-checkout-promo" className="buy" href={promo.seconds>0 ? promoUrl+window.location.search : undefined}
+        onClick={e=>{if(Date.now()>=promo.deadline.current){e.preventDefault();promo.modal.current?.close();}}}>
+        Quero o combo por R$ 39,90
+      </a>
+      {promo.fromBasic
+        ? <a className="promo-skip" href={basicUrl+window.location.search}>Continuar só com o livro por R$ 29,90</a>
+        : <button className="promo-skip" onClick={()=>promo.modal.current?.close()}>Voltar à página</button>}
+    </dialog>
+  </div>
 }

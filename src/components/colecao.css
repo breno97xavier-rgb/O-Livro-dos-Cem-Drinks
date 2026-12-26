@@ -78,3 +78,33 @@ body:has(.collection dialog[open]){overflow:hidden}
 .collection .gallery{gap:32px}
 .collection .pagelist button{font-size:14px}
 }
+.collection dialog.combo-promo{
+  width:min(94vw,520px);max-height:94dvh;overflow-x:hidden;
+  border:1px solid #b8924ad6;border-radius:18px;
+  background:radial-gradient(ellipse at 50% 25%,#392514,#15110e 48%,#0e0b09);
+  color:#f6ead6;padding:24px clamp(18px,5vw,42px) 14px;text-align:center;
+  box-shadow:0 22px 80px #000a;
+}
+.combo-promo::backdrop{backdrop-filter:blur(5px)}
+.combo-promo .promo-close{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:42px;height:42px;color:#e2c891}
+.promo-clock{display:flex;align-items:center;justify-content:center;gap:12px;font:600 11px var(--font-sans-alt);letter-spacing:.13em;text-transform:uppercase;color:#eacc8b}
+.promo-clock span{font:700 18px monospace;letter-spacing:.03em;background:#f0ce81;color:#1b1008;padding:4px 10px;border-radius:5px}
+.combo-promo .shelf{width:min(78%,36dvh,288px);margin:12px auto}
+.collection .combo-promo .face img{width:67%}
+.collection .combo-promo h2{font-size:clamp(30px,5vw,40px);margin:12px auto}
+.combo-promo p{font-size:clamp(14px,2.4vw,16px);line-height:1.55;color:#e2d4c1}
+.promo-price{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 0;font:500 16px var(--font-sans-alt);color:#c9bca8}
+.promo-price strong{font:700 clamp(34px,6vw,44px)/1.1 var(--font-sans-alt)}
+.collection .combo-promo .buy{margin:14px auto 0;width:100%;letter-spacing:.08em}
+.promo-skip{display:block;margin:auto;padding:15px 0;color:#ecdabc;font:500 13px var(--font-sans-alt);text-decoration:underline;text-underline-offset:4px}
+.promo-burst{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+@media(max-height:690px){
+  .collection dialog.combo-promo{padding-top:14px}
+  .combo-promo .shelf{width:25dvh;margin:6px auto}
+  .combo-promo p{font-size:13px}
+}
+@media(max-height:480px){.combo-promo .shelf{display:none}}
+@media(max-width:360px){
+  .promo-clock{justify-content:flex-start;gap:8px;font-size:10px;letter-spacing:.08em}
+  .promo-clock span{font-size:16px}
+}
