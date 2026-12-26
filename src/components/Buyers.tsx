@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { Volume2, VolumeX, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ShoppingBag, X } from "lucide-react";
 import "./buyers.css";
 
 // Somente nomes autorizados para a coleção completa.
@@ -19,10 +19,10 @@ function remember(value: number[]) {
 function chime(ctx: AudioContext) {
   for (const [hz, delay] of [[784,0],[1175,0.115]]) {
     const tone = ctx.createOscillator(), gain = ctx.createGain();
-    const t = ctx.currentTime + delay;
+    const t = ctx.currentTime + 0.1 + delay;
     tone.frequency.value = hz;
     gain.gain.setValueAtTime(0.0001,t);
-    gain.gain.exponentialRampToValueAtTime(0.035,t+0.015);
+    gain.gain.exponentialRampToValueAtTime(0.105,t+0.012);
     gain.gain.exponentialRampToValueAtTime(0.0001,t+0.44);
     tone.connect(gain).connect(ctx.destination);
     tone.start(t);
@@ -33,10 +33,6 @@ function chime(ctx: AudioContext) {
 export default function Buyers() {
   const [name,setName] = useState("");
   const [closed,setClosed] = useState(false);
-  const [sound,setSound] = useState(false);
-  const audio = useRef<AudioContext | null>(null);
-  const enabled = useRef(false);
-
   useEffect(() => {
     if (closed) return;
     let queue = buyers.map((_,i)=>i);
@@ -45,40 +41,48 @@ export default function Buyers() {
       if (saved) queue = JSON.parse(saved);
     } catch {}
     if (!queue.length) return;
+    let audio: AudioContext | undefined;
+    function prepareAudio() {
+      try {
+        audio ??= new AudioContext();
+        if (audio.state !== "running") void audio.resume().catch(() => {});
+      } catch { /* O aviso visual continua disponível sem Web Audio. */ }
+    }
+    const gestures = ["pointerdown", "touchend", "keydown", "click"];
+    for (const event of gestures) window.addEventListener(event, prepareAudio, true);
     let hide: number;
     const tick = window.setInterval(() => {
       if (document.hidden || document.querySelector("dialog[open]")) return;
       const [id] = queue.splice(Math.floor(Math.random()*queue.length),1);
       remember(queue);
       setName(buyers[id]);
-      if (enabled.current && audio.current) chime(audio.current);
+      prepareAudio();
+      // Não acumular sons bloqueados para tocar de uma vez no primeiro clique.
+      if (audio?.state === "running") chime(audio);
+      else if (audio) {
+        const ctx = audio;
+        const start = performance.now();
+        ctx.resume().then(() => {
+          if (performance.now() - start < 300 && ctx.state === "running" && !document.hidden) chime(ctx);
+        }).catch(() => {});
+      }
       hide = window.setTimeout(()=>setName(""),3650);
       if (!queue.length) window.clearInterval(tick);
     },5000);
     return () => {
       window.clearTimeout(hide);
       window.clearInterval(tick);
-      audio.current?.close();
-      audio.current = null;
+      for (const event of gestures) window.removeEventListener(event, prepareAudio, true);
+      void audio?.close();
     };
   },[closed]);
 
-  function toggleSound(){
-    audio.current ??= new AudioContext();
-    enabled.current = !enabled.current;
-    setSound(enabled.current);
-    if (enabled.current) {
-      void audio.current.resume();
-      chime(audio.current);
-    }
-  }
   if (!name || closed) return null;
   return <aside className="buyer-note" aria-label="Compradores da coleção">
-    <img src="/assets/mockup-fornecido.png" alt="" width="46" height="61"/>
-    <div><strong>{name}</strong>Já adquiriu a coleção completa.</div>
-    <div>
-      <button aria-label="Fechar notificações" onClick={()=>{remember([]);setClosed(true)}}><X size={17}/></button>
-      <button aria-label={sound?"Silenciar":"Ativar som"} onClick={toggleSound}>{sound?<Volume2 size={17}/>:<VolumeX size={17}/>}</button>
+    <span className="buyer-icon"><ShoppingBag size={23} aria-hidden="true"/></span>
+    <div><small>O Livro dos Cem Drinks</small>
+      <strong>{name}</strong>Adquiriu a coleção completa.
     </div>
+    <button aria-label="Fechar notificações" onClick={()=>{remember([]);setClosed(true)}}><X size={18}/></button>
   </aside>;
 }
