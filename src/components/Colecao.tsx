@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Check, Gift, ZoomIn, X, ChevronLeft, ChevronRight } from "lucide-react";
 import "./colecao.css";
 
@@ -71,7 +71,46 @@ export function Colecao(){
 }
 
 export function Ofertas(){
-  return <div className="collection"><div className="center"><p className="eyebrow">Escolha sua edição</p><h2>O livro ou a coleção completa?</h2>
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const heading = title.current;
+    if (!heading || !window.IntersectionObserver || !Element.prototype.animate) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const layer = document.createElement("div");
+    layer.setAttribute("aria-hidden", "true");
+    layer.className = "offer-confetti";
+    layer.style.cssText = "position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:45";
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.5 || reduced.matches) return;
+      observer.disconnect();
+      document.body.append(layer);
+      const colors = ["#ffd166","#f4bc52","#fff0ba","#ff7668","#5bd6bd","#c397ff"];
+      const count = window.innerWidth < 640 ? 38 : 64;
+      const y = Math.min(innerHeight * .96, entry.boundingClientRect.top + 185);
+      for (let i = 0; i < count; i++) {
+        const side = i % 2 ? 1 : -1;
+        const paper = document.createElement("i");
+        const distance = side * (14 + Math.random() * 54);
+        const lift = Math.min(y - 70, innerHeight * (.14 + Math.random() * .30));
+        paper.style.cssText = `position:absolute;top:${y}px;left:${side === 1 ? 0 : 100}%;width:7px;height:12px;border-radius:1px;background:${colors[Math.floor(Math.random()*colors.length)]}`;
+        layer.append(paper);
+        const frames = Array.from({length: 25}, (_, j) => {
+          const t = j / 24;
+          const x = distance * (1 - (1-t)**3) + 1.5 * Math.sin(14*t+i);
+          const dy = lift * (5.5*t*t - 4.6*t) + 190*t*t;
+          return {
+            transform: `translate(${x}vw,${dy}px) rotate(${i*47+side*t*650}deg) rotateX(${i*31+1080*t}deg)`,
+            opacity: Math.min(1,(1-t)*4)
+          };
+        });
+        paper.animate(frames,{duration:1400+Math.random()*650,delay:Math.random()*130,fill:"both"})
+          .onfinish = () => { paper.remove(); if (!layer.childElementCount) layer.remove(); };
+      }
+    }, {threshold: 0.5});
+    observer.observe(heading);
+    return () => { observer.disconnect(); layer.remove(); };
+  }, []);
+  return <div className="collection"><div className="center"><p className="eyebrow">Escolha sua edição</p><h2 ref={title}>O livro ou a coleção completa?</h2>
     <p>Por mais <strong>R$ 17,10</strong>, você leva três livros extras, incluindo o bônus sem álcool.</p></div>
     <div className="plans">{[false,true].map(combo=><article key={String(combo)} className={combo?"featured":""}>
       {combo && <div className="ribbon">Melhor custo-benefício · 51% de desconto</div>}
