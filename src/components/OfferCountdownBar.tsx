@@ -1,38 +1,37 @@
 import { useEffect, useState } from "react";
 import { Clock } from "lucide-react";
 
-interface RemainingTime {
-  hours: string;
-  minutes: string;
-  seconds: string;
-}
+const brasilia = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "America/Sao_Paulo",
+  hourCycle: "h23",
+  hour: "2-digit", minute: "2-digit", second: "2-digit"
+});
 
-function getRemainingUntilEndOfDay(): RemainingTime {
-  const now = new Date();
-  const target = new Date(now);
-  target.setHours(23, 59, 59, 999);
-
-  const diffMs = Math.max(0, target.getTime() - now.getTime());
-  const totalSeconds = Math.floor(diffMs / 1000);
-
-  const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
-  const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
-  const seconds = String(totalSeconds % 60).padStart(2, "0");
-
-  return { hours, minutes, seconds };
+function countdown() {
+  const [h, m, s] = brasilia.format(new Date()).split(":").map(Number);
+  const remaining = 86400 - (h * 3600 + m * 60 + s);
+  return [Math.floor(remaining / 3600), Math.floor(remaining / 60) % 60, remaining % 60]
+    .map(value => String(value).padStart(2, "0")).join(":");
 }
 
 export default function OfferCountdownBar() {
-  const [remaining, setRemaining] = useState<RemainingTime>(getRemainingUntilEndOfDay);
-
+  const [time, setTime] = useState(countdown);
   useEffect(() => {
-    const intervalId = window.setInterval(() => {
-      setRemaining(getRemainingUntilEndOfDay());
-    }, 1000);
-
-    return () => window.clearInterval(intervalId);
+    let timer: number;
+    function sync() {
+      window.clearTimeout(timer);
+      setTime(countdown());
+      timer = window.setTimeout(sync, 1000 - Date.now() % 1000);
+    }
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("pageshow", sync);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("pageshow", sync);
+    };
   }, []);
-
   return (
     <div
       id="offer-countdown-bar"
@@ -42,23 +41,18 @@ export default function OfferCountdownBar() {
     >
       <a
         href="#oferta"
-        className="max-w-7xl w-full mx-auto flex items-center justify-center gap-2 sm:gap-3 text-marfim-light font-sans-alt text-[10px] sm:text-xs whitespace-nowrap"
+        className="max-w-7xl w-full mx-auto flex items-center justify-center gap-2 sm:gap-3 text-marfim-light font-sans-alt text-[11px] sm:text-xs whitespace-nowrap"
       >
-        <span className="inline-flex items-center gap-1.5 uppercase tracking-[0.12em] sm:tracking-[0.16em] font-medium">
+        <span className="inline-flex items-center gap-1.5 tracking-normal sm:tracking-wide font-medium">
           <Clock className="w-3.5 h-3.5 text-gold-light shrink-0" />
-          <span className="hidden sm:inline">Oferta válida somente hoje até as 23h59</span>
-          <span className="sm:hidden">Oferta até as 23h59</span>
+          <span>Oferta válida até às 23h59</span>
         </span>
 
         <span
-          aria-live="off"
+          role="timer" aria-live="off"
           className="inline-flex items-center gap-1 bg-black/50 border border-gold/40 text-gold-light font-mono font-semibold text-[11px] sm:text-xs px-2 py-0.5 rounded tabular-nums tracking-wider"
         >
-          <span>{remaining.hours}</span>
-          <span className="text-gold/60">:</span>
-          <span>{remaining.minutes}</span>
-          <span className="text-gold/60">:</span>
-          <span>{remaining.seconds}</span>
+          {time}
         </span>
       </a>
     </div>
