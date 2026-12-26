@@ -1,4 +1,5 @@
 import { Colecao, Ofertas } from "./components/Colecao";
+import Buyers from "./components/Buyers";
 import React, { useState } from "react";
 import { 
   BookOpen, 
@@ -574,6 +575,7 @@ export default function App() {
 
         </div>
       </footer>
+      <Buyers />
 
 
     </div>

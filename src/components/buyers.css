@@ -1,0 +1,29 @@
+.buyer-note {
+  position:fixed;
+  z-index:55;
+  top:calc(78px + env(safe-area-inset-top));
+  right:clamp(12px,2vw,28px);
+  width:min(366px,calc(100vw - 24px));
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 5px 6px 12px;
+  background:#171510fa;
+  color:#eee4d0;
+  border:1px solid #b8924a80;
+  border-radius:16px;
+  box-shadow:0 10px 35px #0006;
+  font:400 13px/1.45 var(--font-sans-alt);
+}
+.buyer-note div:first-of-type{flex:1}
+.buyer-note strong{display:block;font-size:15px;color:#f8e7bd}
+.buyer-note button{cursor:pointer;color:#dfbe7e;width:38px;height:33px;display:grid;place-items:center}
+.buyer-note button:hover{color:white}
+body:has(dialog[open]) .buyer-note{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .buyer-note{animation:buyer-notice 3.65s both}
+  @keyframes buyer-notice{
+    0%,100%{opacity:0;transform:translateY(-12px)}
+    8%,92%{opacity:1;transform:none}
+  }
+}
