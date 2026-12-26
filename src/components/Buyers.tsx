@@ -10,11 +10,8 @@ const buyers = [
   "Gabriel Lacerda", "Alexsandro Ribas", "Carina Menezes", "Darlan Brites",
   "Jean Bortolato", "Douglas Moura", "Paulo Roberto"
 ];
-const storageKey = "colecao:avisos:v1";
-
-function remember(value: number[]) {
-  try { sessionStorage.setItem(storageKey, JSON.stringify(value)); } catch {}
-}
+const firstDelay = 5000;
+const interval = 7500;
 
 function chime(ctx: AudioContext) {
   for (const [hz, delay] of [[784,0],[1175,0.115]]) {
@@ -35,12 +32,7 @@ export default function Buyers() {
   const [closed,setClosed] = useState(false);
   useEffect(() => {
     if (closed) return;
-    let queue = buyers.map((_,i)=>i);
-    try {
-      const saved = sessionStorage.getItem(storageKey);
-      if (saved) queue = JSON.parse(saved);
-    } catch {}
-    if (!queue.length) return;
+    const queue = buyers.slice();
     let audio: AudioContext | undefined;
     function prepareAudio() {
       try {
@@ -51,11 +43,14 @@ export default function Buyers() {
     const gestures = ["pointerdown", "touchend", "keydown", "click"];
     for (const event of gestures) window.addEventListener(event, prepareAudio, true);
     let hide: number;
-    const tick = window.setInterval(() => {
+    let timer: number;
+    function next() {
+      if (!queue.length) return;
+      timer = window.setTimeout(next, interval);
       if (document.hidden || document.querySelector("dialog[open]")) return;
-      const [id] = queue.splice(Math.floor(Math.random()*queue.length),1);
-      remember(queue);
-      setName(buyers[id]);
+      const [buyer] = queue.splice(Math.floor(Math.random()*queue.length),1);
+      setName(buyer);
+      hide = window.setTimeout(()=>setName(""),3650);
       prepareAudio();
       // Não acumular sons bloqueados para tocar de uma vez no primeiro clique.
       if (audio?.state === "running") chime(audio);
@@ -66,12 +61,11 @@ export default function Buyers() {
           if (performance.now() - start < 300 && ctx.state === "running" && !document.hidden) chime(ctx);
         }).catch(() => {});
       }
-      hide = window.setTimeout(()=>setName(""),3650);
-      if (!queue.length) window.clearInterval(tick);
-    },5000);
+    }
+    timer = window.setTimeout(next, firstDelay);
     return () => {
       window.clearTimeout(hide);
-      window.clearInterval(tick);
+      window.clearTimeout(timer);
       for (const event of gestures) window.removeEventListener(event, prepareAudio, true);
       void audio?.close();
     };
@@ -83,6 +77,6 @@ export default function Buyers() {
     <div><small>O Livro dos Cem Drinks</small>
       <strong>{name}</strong>Adquiriu a coleção completa.
     </div>
-    <button aria-label="Fechar notificações" onClick={()=>{remember([]);setClosed(true)}}><X size={18}/></button>
+    <button aria-label="Fechar notificações" onClick={()=>setClosed(true)}><X size={18}/></button>
   </aside>;
 }
